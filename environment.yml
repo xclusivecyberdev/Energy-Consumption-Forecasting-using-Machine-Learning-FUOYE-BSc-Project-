@@ -1,0 +1,66 @@
+name: energy-forecasting
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  # Python version
+  - python=3.9
+
+  # Core Data Science
+  - numpy>=1.21.0
+  - pandas>=1.3.0
+  - scipy>=1.7.0
+
+  # Machine Learning
+  - scikit-learn>=1.0.0
+  - xgboost>=1.5.0
+
+  # Deep Learning
+  - tensorflow>=2.8.0
+  - keras>=2.8.0
+
+  # Time Series
+  - statsmodels>=0.13.0
+
+  # Visualization
+  - matplotlib>=3.4.0
+  - seaborn>=0.11.0
+  - plotly>=5.0.0
+
+  # Jupyter
+  - jupyter>=1.0.0
+  - notebook>=6.4.0
+  - ipykernel>=6.0.0
+  - ipywidgets>=7.6.0
+
+  # Utilities
+  - pyyaml>=5.4.0
+  - joblib>=1.1.0
+  - tqdm>=4.62.0
+  - requests>=2.26.0
+
+  # Testing
+  - pytest>=6.2.0
+  - pytest-cov>=3.0.0
+
+  # Code Quality
+  - black>=21.0
+  - flake8>=4.0.0
+  - isort>=5.10.0
+
+  # Pip dependencies (not available via conda)
+  - pip
+  - pip:
+    - pmdarima>=1.8.0
+    - flask>=2.0.0
+    - fastapi>=0.70.0
+    - uvicorn>=0.15.0
+    - streamlit>=1.10.0
+    - flask-swagger-ui>=3.36.0
+    - pydantic>=1.9.0
+    - python-dotenv>=0.19.0
+    - gunicorn>=20.1.0
+    - imbalanced-learn>=0.9.0
+    - shap>=0.40.0
+    - lightgbm>=3.3.0
+    - openpyxl>=3.0.0

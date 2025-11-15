@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # Flask API Service
+  api:
+    build: .
+    container_name: energy-forecasting-api
+    command: python deployment/flask_app/app.py
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - energy-forecasting-network
+
+  # Streamlit Dashboard Service
+  dashboard:
+    build: .
+    container_name: energy-forecasting-dashboard
+    command: streamlit run deployment/streamlit_app/dashboard.py --server.port=8501 --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./results:/app/results
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - energy-forecasting-network
+    depends_on:
+      - api
+
+networks:
+  energy-forecasting-network:
+    driver: bridge
+
+volumes:
+  data:
+  models:
+  logs:
+  results:
